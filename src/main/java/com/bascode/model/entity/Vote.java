@@ -1,5 +1,7 @@
 package com.bascode.model.entity;
 
+import com.bascode.model.enums.Position;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -12,13 +14,28 @@ public class Vote {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @OneToOne
-    @JoinColumn(name = "voter_id")
+    
+    /**
+     * A user can have multiple votes (one per position),
+     * so this must be ManyToOne.
+     */
+    @ManyToOne
+    @JoinColumn(name = "voter_id", nullable = false)
     private User voter;
 
+    /**
+     * Many votes can belong to one contester.
+     */
     @ManyToOne
+    @JoinColumn(name = "contester_id", nullable = false)
     private Contester contester;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Position position;
+    
+    
+    
 
 	public Long getId() {
 		return id;
@@ -42,6 +59,14 @@ public class Vote {
 
 	public void setContester(Contester contester) {
 		this.contester = contester;
+	}
+
+	public Position getPosition() {
+		return position;
+	}
+
+	public void setPosition(Position position) {
+		this.position = position;
 	}
     
     
